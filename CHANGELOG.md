@@ -9,6 +9,9 @@ Documentation-only change; no package release (CLI still v2.3.4). Available thro
 - **`case_history.main_flag` carries the disposition.** For example 主文含「廢棄」（原判決部分廢棄、其餘上訴駁回）. Criminal and administrative reversals are flagged as 主文含「撤銷」. The leading text is unchanged.
 - **Docket numbers in Chinese or full-width numerals are recognised.**
 - **A miss on a docket number says whether the number is outside the collection**, with the earliest year held for that court and docket series.
+- **First-instance 判決結果 follows the judgment's main text** whenever the main text can be read; the stored field is the fallback.
+- **Tool descriptions state the earliest judgments held per court** (Supreme Court 1996-01, Supreme Administrative Court 1998-01, High and District Courts 2000-01, High Administrative Courts 2000-07, summary divisions 2001-01).
+- **Disposition filter refreshed.** `search_bundle` listings by `disposition` recognise more main-text wordings (partial reversals, acquittals with a custodial measure, sentences set out in a schedule), so totals for some dispositions rose slightly.
 
 See `docs/mcp-anchor.md`.
 
