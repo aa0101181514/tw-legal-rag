@@ -62,7 +62,7 @@ bundle.
 | Corpus | Size | Access |
 |---|---:|---|
 | **Court judgments** (all Taiwan court levels) | **22,846,886** | semantic + lexical search + exact docket lookup; daily incremental sync from Judicial Yuan open data, including post-publication corrections and takedowns |
-| Appeal-chain relations | 3,303,924 | attached as `case_history` per judgment, with 主文 "廢棄/駁回" flags |
+| Appeal-chain relations | 3,303,924 | attached as `case_history` per judgment, with 主文 "廢棄/撤銷/駁回" flags and the disposition |
 | Administrative rules / interpretations (行政規則・函釋) | 107,921 | exact serial lookup + semantic search (hosted MCP); 107 issuing agencies, per-agency detail below |
 | Judicial Yuan Grand Justices interpretations (大法官解釋) | 813 | same as above |
 | Constitutional Court judgments (憲判字) | 59 | same as above |
@@ -175,7 +175,7 @@ retrieval service that Legal Detective has been building for a long time:
   automatically; a miss is reported honestly ("not found does not mean the
   judgment does not exist"), never padded with similar cases.
 - **Appeal chain `case_history`**: each judgment carries its recorded
-  upper/lower instances with 主文 "廢棄/駁回" flags, so you can see **before
+  upper/lower instances with 主文 "廢棄/撤銷/駁回" flags and the disposition (in whole or in part), so you can see **before
   citing** whether a judgment has been overturned.
 - **Paired interpretation tools**: exact serial lookup (with validity status)
   and semantic search over administrative interpretations; interpretations and

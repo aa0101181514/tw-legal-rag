@@ -1,5 +1,17 @@
 # Changelog
 
+## Hosted service update (2026-12-02)
+
+Documentation-only change; no package release (CLI still v2.3.4). Available through existing MCP connections and the CLI.
+
+- **Exact docket lookup applies the filters.** A docket number that exists in both the civil and the criminal division returns only the judgment matching `case_type`, `court` and the date range, and the response states how many same-number judgments were left out. Every retrieval path now re-checks the filters before returning.
+- **Outcome labels for judgments above first instance.** `listing` shows 主文處置, taken from the judgment's own main text (for example 原判決部分廢棄、發回), in place of the first-instance 判決結果 field, which could mislabel an appellate judgment.
+- **`case_history.main_flag` carries the disposition.** For example 主文含「廢棄」（原判決部分廢棄、其餘上訴駁回）. Criminal and administrative reversals are flagged as 主文含「撤銷」. The leading text is unchanged.
+- **Docket numbers in Chinese or full-width numerals are recognised.**
+- **A miss on a docket number says whether the number is outside the collection**, with the earliest year held for that court and docket series.
+
+See `docs/mcp-anchor.md`.
+
 ## 2026-11-22
 
 The default judgment search now recognizes an explicit request for decisions issued by Taiwan’s Supreme Court (最高法院) or Supreme Administrative Court (最高行政法院). A request for other courts’ decisions citing the Supreme Court keeps those other courts in scope. An explicit `court` parameter takes precedence.

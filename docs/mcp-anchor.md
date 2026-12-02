@@ -45,8 +45,10 @@ In all three surfaces the rule is the same: cite only `allowed_citations`; treat
 - Judgments that were read in full (`fulltext_available=true`) carry a
   `case_history`: the database-recorded upper/lower instances (`upper` /
   `lower`, each with `citation_text`, `doc_type`, `jdate`, `main_flag`). When
-  `main_flag` indicates 主文含「廢棄」 (the main text contains "vacated"), the
-  judgment has been vacated by a higher court and must not be cited as a
+  `main_flag` begins with 主文含「廢棄」 or 主文含「撤銷」 (the main text contains
+  "vacated" or "set aside"), the judgment has been overturned by a higher
+  court in whole or in part (since 2026-12-02 the parenthesis that follows
+  gives the disposition), and the overturned part must not be cited as a
   currently valid holding. Absence of an upper-court record only means the
   database has no record; it does not mean the judgment is final.
 - `verification_instructions.rules` adds an OPINION-LAYER SELF-CHECK: after
@@ -230,7 +232,7 @@ Notes:
   date by about 7 to 10 days; no match does not mean the judgment does not exist.
 - An unrecognised court name or an impossible date is rejected as invalid
   input rather than silently ignored.
-- A full case number still triggers exact docket lookup and ignores the filters.
+- A full case number still triggers exact docket lookup. Since 2026-12-02 the filters apply to exact docket lookup as well.
 - CLI: `twlegalrag search|pack "…" --from 2026-10-01 --to 2026-10-31 --court 智慧財產及商業法院 --newest`.
 
 
@@ -250,7 +252,7 @@ Notes:
   matches, `filters.note` suggests retrying without `case_type`.
 - An unrecognised category, or one that contradicts `court`, is rejected as
   invalid input rather than silently ignored.
-- A full case number still triggers exact docket lookup and ignores the filter.
+- A full case number still triggers exact docket lookup. Since 2026-12-02 the filter applies to exact docket lookup as well.
 - CLI: `twlegalrag search|pack "…" --case-type 刑事`.
 
 
@@ -282,6 +284,17 @@ Notes:
 - No client change is needed. Integrations that already cite only
   `allowed_citations` get a cleaner citation scope automatically.
 
+
+## 2026-12-02: filters on exact docket lookup, appellate outcome labels, appeal-chain flags (`search_judgments` / `search_bundle` / `get_judgment_fulltext`)
+
+- **Exact docket lookup now applies the filters.** The same docket number can exist once in the civil division and once in the criminal division. With `case_type`, `court`, `date_from` or `date_to` set, only matching judgments are returned, and the response states how many same-number judgments were left out and of which kind. Earlier versions returned both.
+- **Every retrieval path re-checks the filters before returning.** A judgment that does not match `court`, `case_type` or the date range does not appear in `judgments`, `allowed_citations` or `unread_candidates`.
+- **Docket numbers written with Chinese or full-width numerals are recognised.** 八十一年度台上字第七四九號 and 81年度台上字第749號 are the same query.
+- **A miss on a docket number now says why.** If the number predates the earliest year held for that court and docket series, the response says it is outside the collection and gives the earliest year (for example, Supreme Court 台上 judgments start at year 85 of the ROC calendar). Otherwise the existing "not found does not mean it does not exist" note applies. Neither case supports a conclusion that the judgment does not exist or that the number is wrong.
+- **Judgments above first instance show the disposition in the main text.** The 判決結果 field in `listing` (plaintiff won, lost, and so on) is used for first-instance judgments only. Appeals, interlocutory appeals and retrials show 主文處置 instead, taken from the judgment's own main text, for example 原判決部分廢棄、發回 or 上訴駁回. When the main text cannot be parsed the field is omitted; rely on the full text.
+- **`main_flag` in `case_history` now carries the disposition.** The format is 主文含「廢棄」（原判決部分廢棄、其餘上訴駁回）; the parenthesis shows whether the reversal is in whole or in part. Criminal and administrative judgments use 撤銷, flagged as 主文含「撤銷」. The leading text is unchanged, so existing rules keep working; treat 主文含「撤銷」 as overturned as well.
+
+No client change is needed.
 
 ## 2026-09-01: `get_law_article` — exact current-statute lookup (hosted MCP)
 

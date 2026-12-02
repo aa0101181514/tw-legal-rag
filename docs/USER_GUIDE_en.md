@@ -135,15 +135,19 @@ is authoritative.
 A: Yes (v1.1). Enter the complete docket number, e.g.
 最高法院112年度台上字第9號, and the exact documents for that docket are
 retrieved (civil/criminal cases sharing a number are listed side by side with
-labels). **If the reply says the docket was not found, it means the database
-has no record — not that the judgment does not exist. Do not let the AI
+labels; when you specify civil or criminal, only that kind is listed and the
+reply says a same-number judgment was left out). Numbers written in Chinese
+numerals are recognised. **If the reply says the docket was not found or is
+outside the collection, it means the database has no record — not that the
+judgment does not exist. Do not let the AI
 describe the case from memory.**
 
 **Q: How do I know whether a judgment was vacated on appeal or is final?**
 A: When reading a judgment's full text, a `case_history` (appeal chain) is
 attached: it lists the upper/lower decisions recorded in the database, and a
-judgment vacated on appeal is flagged as 主文含「廢棄」 — its holding has been
-overturned and the AI should not cite it as currently valid. Note: **no
+judgment vacated or set aside on appeal is flagged as 主文含「廢棄」 or
+主文含「撤銷」, followed by a parenthesis saying whether in whole or in part. The
+overturned part should not be cited by the AI as currently valid. Note: **no
 upper-court record only means the database has no record; it does not mean
 the judgment is final.**
 
