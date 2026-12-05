@@ -1,5 +1,13 @@
 # Changelog
 
+## Data coverage update (2026-12-05)
+
+Documentation-only change; no package release (CLI still v2.3.4).
+
+- **Court judgments: 22,846,886 to 22,887,127** (+40,241). Court-level and case-category breakdowns refreshed across all three READMEs.
+- **Administrative rules and interpretations: 107,921 to 108,250**; issuing agencies 107 to 108 (Ministry of Sports added; Public Construction Commission regulations and rules added). Per-agency counts refreshed.
+- **Regulations in force: 7,259 to 7,258 instruments, 128,773 to 128,797 articles.** Reference-judgment flags refreshed from the lists published by the Supreme Court and the Supreme Administrative Court. Appeal-chain relations: 3,306,484. Interpretation validity ledger: 85,110. Labour arbitration decisions: 468.
+
 ## Hosted service update (2026-12-02)
 
 Documentation-only change; no package release (CLI still v2.3.4). Available through existing MCP connections and the CLI.
