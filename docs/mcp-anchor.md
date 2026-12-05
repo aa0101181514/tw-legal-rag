@@ -285,6 +285,14 @@ Notes:
   `allowed_citations` get a cleaner citation scope automatically.
 
 
+## 2026-12-05: filters inside `query`, server-side retry for empty disposition listings, outcome counts (`search_judgments` / `search_bundle`)
+
+- `court=`, `date_from=`, `date_to=`, `sort=` and `case_type=` may be written inside `query`, alongside `disposition=`, `jcase=` and `offset=`. Use this when your client's tool definition does not list those parameters. Explicit parameters take precedence; an invalid value leaves the query text untouched.
+- When a `disposition` listing with a non-empty `query` finds nothing, the server retries in this order: the case title without prefixes such as 違反 or suffixes such as 罪; the adjacent outcome under the same criteria (`reversed_all` and `reversed_part` for each other, `appeal_dismissed` for `appeal_dismissed_all`, `claim_dismissed` for `claim_dismissed_all`); then a general search under the same court, date and case-type filters, with entries whose main text matches the requested outcome listed first.
+- `search_hint` states which retry was done and how many entries match. The response `query` and `filters` show what was actually run. After a general-search retry, read each entry's outcome label and main text; do not assume every entry has the requested outcome.
+- When `query` is a case title plus an outcome word (for example 背信 無罪) and `disposition` is not passed, `search_hint` gives the exact number of judgments with that outcome under the same filters, and the `disposition` value to list them. `search_judgments` gives the same count.
+- First-instance 判決結果 and the `disposition` filter follow the main text of summary, small-claims and plea-bargain judgments as well.
+
 ## 2026-12-02: filters on exact docket lookup, appellate outcome labels, appeal-chain flags (`search_judgments` / `search_bundle` / `get_judgment_fulltext`)
 
 - **Exact docket lookup now applies the filters.** The same docket number can exist once in the civil division and once in the criminal division. With `case_type`, `court`, `date_from` or `date_to` set, only matching judgments are returned, and the response states how many same-number judgments were left out and of which kind. Earlier versions returned both.

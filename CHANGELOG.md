@@ -1,5 +1,16 @@
 # Changelog
 
+## Hosted service update (2026-12-05)
+
+Documentation-only change; no package release (CLI still v2.3.4). Available through existing MCP connections and the CLI; nothing to reinstall or reconnect.
+
+- **Outcome labels read more judgment layouts.** First-instance 判決結果 and the `disposition` filter now follow the main text of summary, small-claims and plea-bargain judgments as well.
+- **Filters written inside `query` are honoured.** `court=`, `date_from=`, `date_to=`, `sort=` and `case_type=` are accepted in the query text, alongside `disposition=`, `jcase=` and `offset=`. This serves clients whose stored tool definition predates those parameters. Explicit parameters take precedence.
+- **A disposition listing that finds nothing is retried by the server.** In order: the case title without prefixes such as 違反 or suffixes such as 罪; the adjacent outcome (for example partial reversal when total reversal has none); then a general search, with entries whose main text matches the requested outcome listed first. `search_hint` states which of these was done, and the response `query` and `filters` show what was actually run.
+- **Counts for outcome wording in a short query.** When a query is a case title plus an outcome word (for example 背信 無罪) and no `disposition` is passed, `search_hint` gives the exact number of judgments with that outcome under the same court, date and case-type filters. Both `search_bundle` and `search_judgments` do this.
+
+See `docs/mcp-anchor.md`.
+
 ## Data coverage update (2026-12-05)
 
 Documentation-only change; no package release (CLI still v2.3.4).

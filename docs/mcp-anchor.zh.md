@@ -234,6 +234,14 @@ hosted MCP 新增第五個工具 `search_legal_references`(亦提供 REST
 - 用戶端不需要修改。只認 `allowed_citations` 的既有整合會自動得到較乾淨的引用範圍。
 
 
+## 2026-12-05：`query` 內嵌篩選條件、處置列舉查無時由伺服器重查、裁判結果件數（`search_judgments`／`search_bundle`）
+
+- `court=`、`date_from=`、`date_to=`、`sort=`、`case_type=` 可以直接寫在 `query` 文字裡，與 `disposition=`、`jcase=`、`offset=` 並用。用戶端的工具定義沒有列出這些參數時可用此寫法。明確傳入的參數優先；值不合法時 `query` 原樣保留。
+- 帶 `disposition` 且 `query` 非空的列舉查無時，伺服器依序重查：去掉「違反」等開頭與「罪」等結尾的案由；同一組條件下的相鄰結果（`reversed_all` 與 `reversed_part` 互為相鄰，`appeal_dismissed_all` 對 `appeal_dismissed`，`claim_dismissed_all` 對 `claim_dismissed`）；最後改用一般檢索，法院、日期、類別條件不變，主文符合所求結果者排在前面。
+- `search_hint` 會說明做了哪一種重查、有幾筆符合；回應的 `query` 與 `filters` 是實際執行的條件。改用一般檢索時，每筆的裁判結果以該筆的結果標示與主文為準，不可假定全部符合。
+- `query` 是案由加裁判結果用語（例如 背信 無罪）而未傳 `disposition` 時，`search_hint` 會附上同一組條件下該結果的精確件數，以及逐筆列出所需的 `disposition` 值。`search_judgments` 同樣提供。
+- 第一審判決結果與 `disposition` 篩選，對簡易判決、小額判決、協商判決同樣以主文為準。
+
 ## 2026-12-02：字號調卷套用篩選、上訴審結果標示、審級旗標（`search_judgments`／`search_bundle`／`get_judgment_fulltext`）
 
 - **完整裁判字號的精確調卷會套用篩選條件。** 同一字號在民事庭與刑事庭可能各有一件；帶 `case_type`、`court`、`date_from`、`date_to` 時，只回傳符合條件者。有同字號裁判因條件不符而未列入時，回應會說明筆數與類別。先前的版本在此情形會把兩件都回傳。
