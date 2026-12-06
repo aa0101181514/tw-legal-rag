@@ -313,6 +313,13 @@ No client change is needed.
 - The High Administrative Courts are first-instance courts for administrative litigation: judgments on their first-instance dockets (訴, 簡, 年訴 and similar) show the first-instance 判決結果, while their appellate (簡上, 交上), interlocutory and retrial dockets show 主文處置. Retrial dockets at every court level (重再, 勞再, 家再, 交再, 簡再 and similar) show 主文處置.
 - In administrative first-instance judgments, a main text that revokes the disposition or the administrative appeal decision gives 判決結果 原告全部勝訴, or 原告一部勝訴 when the remaining claims are dismissed. Main texts the service cannot read this way (for example declaratory judgments) keep the stored value.
 
+## 2026-12-06: `get_law_article` nearby article numbers, and administrative rules by article or point
+
+- When the law is in the statute corpus but the requested article number is not, the response adds `nearby_articles` and a note naming the article numbers that do exist around it (the same base number, the neighbouring articles, and the last article), so a caller does not need to probe other numbers one by one.
+- When the name is not a statute or regulation in the statute corpus but matches, exactly, the title (or a former title) of an administrative rule or professional code held as full text, the tool returns the requested article (條) or point (點) taken from that text. Examples: 辦理強制執行事件應行注意事項, 法官倫理規範, 律師倫理規範. The match carries `source: "regulation_text"`, the issuing body in `authority`, and a link to the original; `regulation_document` describes the document. Many administrative rules are numbered by point: pass the point number as `article_no`.
+- These documents are not part of the official statute dataset. They are not refreshed on the statute corpus schedule, and the date shown is the date recorded for the document, which for some documents is the date of adoption, not of the latest amendment. Verify against the linked original before citing.
+- When the numbering of a document cannot be read reliably, the tool returns no article text: it reports that the document is held and links to the original. `found` is `true` only when an article or point is returned.
+
 ## 2026-09-01: `get_law_article` — exact current-statute lookup (hosted MCP)
 
 The hosted MCP adds a sixth tool, `get_law_article` (also available as REST

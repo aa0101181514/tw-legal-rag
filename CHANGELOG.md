@@ -9,6 +9,8 @@ Documentation-only change; no package release (CLI still v2.3.4). Available thro
 - **High Administrative Court first-instance judgments show 判決結果.** Cases the High Administrative Courts decide at first instance (docket types such as 訴, 簡 and 年訴) show the first-instance 判決結果; their appellate, interlocutory and retrial dockets show 主文處置.
 - **Retrial dockets are labelled as retrials at every court level** (for example 重再, 勞再, 家再, 交再, 簡再) and show 主文處置.
 - **Revocation judgments read as a win for the plaintiff.** In administrative first-instance judgments, a main text revoking the disposition or the administrative appeal decision gives 判決結果 原告全部勝訴, or 原告一部勝訴 when the remaining claims are dismissed.
+- **`get_law_article` names nearby article numbers.** When the law is found but the article number is not, the response lists the article numbers that exist around it (`nearby_articles`).
+- **`get_law_article` reads administrative rules by article or point.** When the name exactly matches an administrative rule or professional code held as full text (for example 辦理強制執行事件應行注意事項, 法官倫理規範, 律師倫理規範), the tool returns the requested article or point with the issuing body and a link to the original. These documents are outside the official statute dataset; verify against the original before citing.
 
 See `docs/mcp-anchor.md`.
 
