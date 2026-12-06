@@ -310,6 +310,8 @@ No client change is needed.
 
 - In a `disposition` listing, `query` matches the case title. Titles rarely use some everyday terms: 配偶權 (titles say 配偶身分法益), 性侵 (妨害性自主), 國賠 (國家賠償), 偷竊 (竊盜), 誹謗 and 公然侮辱 (妨害名譽), 解僱 (確認僱傭關係), 職災 (職業災害), 押金 (押租金), 交通違規 (交通裁決), 家暴 (家庭暴力). When such a term finds nothing, the server matches the usual title wording and says so in `search_hint`; the usual wording can be broader than the term, so check each entry. When the term does find results, `search_hint` gives the count under the usual wording.
 - Supreme Administrative Court judgments with the docket type 判 are labelled by the proceeding they decide, read from the party designations: cases decided in a single instance under the former procedure (原告 and 被告) show the first-instance 判決結果; actions for retrial (再審原告) and appeals (上訴人) show 主文處置.
+- The High Administrative Courts are first-instance courts for administrative litigation: judgments on their first-instance dockets (訴, 簡, 年訴 and similar) show the first-instance 判決結果, while their appellate (簡上, 交上), interlocutory and retrial dockets show 主文處置. Retrial dockets at every court level (重再, 勞再, 家再, 交再, 簡再 and similar) show 主文處置.
+- In administrative first-instance judgments, a main text that revokes the disposition or the administrative appeal decision gives 判決結果 原告全部勝訴, or 原告一部勝訴 when the remaining claims are dismissed. Main texts the service cannot read this way (for example declaratory judgments) keep the stored value.
 
 ## 2026-09-01: `get_law_article` — exact current-statute lookup (hosted MCP)
 
