@@ -306,6 +306,11 @@ No client change is needed.
 - When `query` is a case title plus an outcome word (for example 背信 無罪) and `disposition` is not passed, `search_hint` gives the exact number of judgments with that outcome under the same filters, and the `disposition` value to list them. `search_judgments` gives the same count.
 - First-instance 判決結果 and the `disposition` filter follow the main text of summary, small-claims and plea-bargain judgments as well.
 
+## 2026-12-06: everyday wording for case titles, Supreme Administrative Court 判字 labels (`search_judgments` / `search_bundle`)
+
+- In a `disposition` listing, `query` matches the case title. Titles rarely use some everyday terms: 配偶權 (titles say 配偶身分法益), 性侵 (妨害性自主), 國賠 (國家賠償), 偷竊 (竊盜), 誹謗 and 公然侮辱 (妨害名譽), 解僱 (確認僱傭關係), 職災 (職業災害), 押金 (押租金), 交通違規 (交通裁決), 家暴 (家庭暴力). When such a term finds nothing, the server matches the usual title wording and says so in `search_hint`; the usual wording can be broader than the term, so check each entry. When the term does find results, `search_hint` gives the count under the usual wording.
+- Supreme Administrative Court judgments with the docket type 判 are labelled by the proceeding they decide, read from the party designations: cases decided in a single instance under the former procedure (原告 and 被告) show the first-instance 判決結果; actions for retrial (再審原告) and appeals (上訴人) show 主文處置.
+
 ## 2026-09-01: `get_law_article` — exact current-statute lookup (hosted MCP)
 
 The hosted MCP adds a sixth tool, `get_law_article` (also available as REST

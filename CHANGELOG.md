@@ -1,5 +1,14 @@
 # Changelog
 
+## Hosted service update (2026-12-06)
+
+Documentation-only change; no package release (CLI still v2.3.4). Available through existing MCP connections and the CLI; nothing to reinstall or reconnect.
+
+- **Everyday wording for case titles is recognised in disposition listings.** When `query` uses a term that case titles rarely use (for example 配偶權, 性侵, 國賠, 偷竊, 職災), the server matches the usual title wording instead (配偶身分法益, 妨害性自主, 國家賠償, 竊盜, 職業災害) if the original finds nothing, and `search_hint` names the wording used. When the original does find results, `search_hint` gives the count under the usual wording.
+- **Supreme Administrative Court 判字 judgments are labelled by the proceeding they decide.** Cases decided in a single instance under the former procedure show the first-instance 判決結果; actions for retrial of the court's own judgments and appeals show 主文處置.
+
+See `docs/mcp-anchor.md`.
+
 ## Hosted service update (2026-12-05)
 
 Documentation-only change; no package release (CLI still v2.3.4). Available through existing MCP connections and the CLI; nothing to reinstall or reconnect.
