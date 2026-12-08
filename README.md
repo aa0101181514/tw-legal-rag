@@ -18,7 +18,7 @@
 
 ---
 
-> **免費、免 API key，連接時登入法律偵探帳號** 的台灣法律 MCP 伺服器：在 Claude、ChatGPT、Gemini CLI、Microsoft 365 Copilot、Codex、Cursor 加入
+> **免費、免 API key，連接時登入Dr.Legal 帳號** 的台灣法律 MCP 伺服器：在 Claude、ChatGPT、Gemini CLI、Microsoft 365 Copilot、Codex、Cursor 加入
 > `https://tlr.dr-legal.com.tw/mcp` 一個網址，AI 助理就能直接語義檢索 2,289 萬筆台灣裁判書、
 > 行政函釋與憲法法庭裁判，逐筆附引用查核。另提供同一後端的公開原始碼 CLI（`twlegalrag`）。
 >
@@ -44,7 +44,7 @@ https://tlr.dr-legal.com.tw/mcp
 | Codex CLI | `codex mcp add tlr --url https://tlr.dr-legal.com.tw/mcp`，再執行 `codex mcp login tlr` |
 | ChatGPT、Gemini、Cursor、Microsoft 365 Copilot | 新增自訂 MCP 連接器並貼上端點，步驟見下方「其他接法」 |
 
-首次連接會開啟法律偵探登入頁，以 Google 或電子郵件帳號登入（免費註冊），不需申請 API 金鑰。
+首次連接會開啟Dr.Legal 登入頁，以 Google 或電子郵件帳號登入（免費註冊），不需申請 API 金鑰。
 提供六個工具：裁判檢索、裁判全文與審級關聯、附引用白名單的 bundle、現行法條查詢、行政函釋字號查詢、行政函釋語義檢索。
 圖文步驟見 [dr-legal.com.tw/mcp](https://dr-legal.com.tw/mcp)。
 
@@ -55,9 +55,9 @@ guarantee semantic faithfulness of third-party model outputs. Its built-in
 citation check only verifies whether cited judgments belong to the retrieved
 bundle.
 
-作者：黃思齊（Aaron Huang）律師，[法律偵探／Dr.Legal](https://dr-legal.com.tw) 創辦人（[個人介紹](https://dr-legal.com.tw/aaron)）。
+作者：黃思齊（Aaron Huang）律師，[Dr.Legal 法律偵探](https://dr-legal.com.tw) 創辦人（[個人介紹](https://dr-legal.com.tw/aaron)）。
 
-繁中：Taiwan Legal RAG CLI 是一個公開原始碼命令列工具,連接法律偵探建置的 2,289 萬筆
+繁中：Taiwan Legal RAG CLI 是一個公開原始碼命令列工具,連接 Dr.Legal 法律偵探建置的 2,289 萬筆
 台灣裁判語義檢索服務（22,887,127 筆，截至 2026-12-05）,讓你能用自然語言搜尋判決,並將檢索結果帶入自己的 AI 工具使用。
 
 ## 資料涵蓋（統計截至 2026-12-05，取自 production 資料庫）
@@ -178,7 +178,7 @@ bundle.
 
 ## 為什麼不一樣
 
-這不是一般關鍵字判決搜尋工具。背後連到的是法律偵探長期建置的 TLR 檢索服務：
+這不是一般關鍵字判決搜尋工具。背後連到的是 Dr.Legal 長期建置的 TLR 檢索服務：
 
 - **22,887,127 筆**台灣裁判資料（截至 2026-12-05），經過結構化處理與向量化。
 - **語義模糊搜尋**：不是只靠案號、法院、關鍵字，用自然語言就能找到
@@ -254,7 +254,7 @@ bundle.
 這些都需要閱讀判決全文才能判斷，這也是為什麼 bundle 內附上判決全文片段與
 verification instructions,要求下游模型自行核對。**`pass` 只代表「引用的字號身分對得上
 bundle」,不代表「法律推論正確」或「引文確實出自那篇」。** 另外,`check` 只比對
-**bundle 內的內容**,不是整個法律偵探資料庫，若你事後自己開判決全文再改寫答案,
+**bundle 內的內容**,不是整個 Dr.Legal 資料庫，若你事後自己開判決全文再改寫答案,
 `check` 仍只看 bundle 當初打包的片段。
 
 ## 安裝
@@ -315,14 +315,14 @@ SELF-CHECK),要求下游模型在作答後逐一回頭核對:(a) 歸給某判決
 
 ## 設定
 
-預設連接公開端點 `https://tlr.dr-legal.com.tw`。2026-10-30 起 REST 需帶憑證：登入法律偵探帳號（免費）後，
+預設連接公開端點 `https://tlr.dr-legal.com.tw`。2026-10-30 起 REST 需帶憑證：登入Dr.Legal 帳號（免費）後，
 到[連線金鑰頁](https://dr-legal.com.tw/mcp/keys)自助產生金鑰，放環境變數或 `~/.twlegalrag/config.toml`(已 git-ignore,**切勿** commit)：
 
 ```bash
 export TWLEGALRAG_TLR_BASE_URL=https://tlr.dr-legal.com.tw   # 預設
 export TWLEGALRAG_TLR_API_KEY=...   # 2026-10-30 起 REST 必須帶憑證：自助產生的連線金鑰、向 info@dr-legal.com.tw 申請的機構金鑰，或自行以 OAuth 取得的 access token
 ```
-沒有機構金鑰、想在自己的程式裡直接呼叫 REST：走 OAuth 授權碼加 PKCE 流程登入一次（會開瀏覽器進法律偵探登入頁），之後以 refresh token 自動續期，持續使用不必重登。可直接用純標準函式庫的範例 [docs/tlr_oauth_cli.py](docs/tlr_oauth_cli.py)：`python3 docs/tlr_oauth_cli.py login`，然後 `python3 docs/tlr_oauth_cli.py law 民法 184`。範例會把 token 存在 `~/.twlegalrag/tlr_oauth.json`（權限 600）。注意：請求要帶能辨識程式的 User-Agent，預設的 `Python-urllib` 會被邊緣防護擋下。
+沒有機構金鑰、想在自己的程式裡直接呼叫 REST：走 OAuth 授權碼加 PKCE 流程登入一次（會開瀏覽器進Dr.Legal 登入頁），之後以 refresh token 自動續期，持續使用不必重登。可直接用純標準函式庫的範例 [docs/tlr_oauth_cli.py](docs/tlr_oauth_cli.py)：`python3 docs/tlr_oauth_cli.py login`，然後 `python3 docs/tlr_oauth_cli.py law 民法 184`。範例會把 token 存在 `~/.twlegalrag/tlr_oauth.json`（權限 600）。注意：請求要帶能辨識程式的 User-Agent，預設的 `Python-urllib` 會被邊緣防護擋下。
 
 
 ```toml
@@ -339,7 +339,7 @@ export TWLEGALRAG_TLR_API_KEY=...   # 2026-10-30 起 REST 必須帶憑證：自�
   回答**,全部發生在你與你的 AI provider 之間,**從不經過** TLR。TLR 是 retrieval-only
   伺服器,唯一收到的是你的 AI client 決定送出的**檢索 query 字串**與後續調閱的
   判決編號。
-- **連接時登入帳號**：2026 年 10 月 30 日起，MCP 授權需登入法律偵探帳號（Google 或 email，免費註冊），
+- **連接時登入帳號**：2026 年 10 月 30 日起，MCP 授權需登入Dr.Legal 帳號（Google 或 email，免費註冊），
   查詢記錄會綁定該帳號，用於識別使用者與統計用量；REST 端點需帶機構金鑰或 OAuth access token，匿名請求回 401。
 - 判決資料本身是台灣**公開**裁判書,查詢回傳的內容不含非公開個資。
 

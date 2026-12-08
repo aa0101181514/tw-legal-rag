@@ -1,6 +1,6 @@
 # Taiwan Legal RAG: Taiwan Legal MCP Server & CLI (`twlegalrag`)
 
-Author: Aaron Huang (黃思齊), attorney-at-law, founder of [Dr.Legal / 法律偵探](https://dr-legal.com.tw) ([profile](https://dr-legal.com.tw/aaron)).
+Author: Aaron Huang (黃思齊), attorney-at-law, founder of [Dr.Legal (法律偵探)](https://dr-legal.com.tw) ([profile](https://dr-legal.com.tw/aaron)).
 
 <div align="center">
 
