@@ -1,5 +1,13 @@
 # Changelog
 
+## Data coverage update (2026-12-11)
+
+Documentation-only change; no package release (CLI still v2.3.4).
+
+- **Court judgments: 22,887,127 to 22,905,183** (+18,056). Court-level and case-category breakdowns refreshed across all three READMEs.
+- **Administrative rules and interpretations: 108,250 to 110,150**; issuing agencies 108 to 193, after adding the administrative rules of the Ministry of Justice and its subordinate agencies (prosecutors offices, correctional institutions, enforcement branches) and Judicial Yuan guidelines. The count also includes 律師倫理規範 issued by the Taiwan Bar Association. Per-agency table rebuilt.
+- **Regulations in force: 7,258 to 7,255 instruments, 128,797 to 128,763 articles.** Acts in force: 1,022 acts, 44,511 articles. Repealed instruments: 3,531. Appeal-chain relations: 3,307,802. Interpretation validity ledger: 85,428. Labour arbitration decisions: 469.
+
 ## Hosted service update (2026-12-06)
 
 Documentation-only change; no package release (CLI still v2.3.4). Available through existing MCP connections and the CLI; nothing to reinstall or reconnect.
