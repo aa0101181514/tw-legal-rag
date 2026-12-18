@@ -1,5 +1,13 @@
 # Changelog
 
+## Data coverage update (2026-12-19)
+
+Documentation-only change; no package release (CLI still v2.3.4).
+
+- **Court judgments: 22,930,375 to 22,943,395** (+13,020). Court-level and case-category breakdowns refreshed across all three READMEs.
+- **Administrative rules and interpretations: 110,188 to 110,194** from 193 issuing agencies; per-agency table refreshed.
+- **Regulations in force: 7,255 to 7,258 instruments, 128,763 to 128,810 articles.** Appeal-chain relations: 3,311,394. Interpretation validity ledger: 85,466. Acts, Constitutional Court judgments and labour arbitration decisions unchanged.
+
 ## Data coverage update (2026-12-16)
 
 Documentation-only change; no package release (CLI still v2.3.4).

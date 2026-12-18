@@ -57,21 +57,21 @@ guarantee semantic faithfulness of third-party model outputs. Its built-in
 citation check only verifies whether cited judgments belong to the retrieved
 bundle.
 
-## Data coverage (as of 2026-12-16, counted directly from the production database)
+## Data coverage (as of 2026-12-19, counted directly from the production database)
 
 | Corpus | Size | Access |
 |---|---:|---|
-| **Court judgments** (all Taiwan court levels) | **22,930,375** | semantic + lexical search + exact docket lookup; daily incremental sync from Judicial Yuan open data, including post-publication corrections and takedowns |
-| Appeal-chain relations | 3,309,945 | attached as `case_history` per judgment, with 主文 "廢棄/撤銷/駁回" flags and the disposition |
-| Administrative rules / interpretations (行政規則・函釋) | 110,188 | exact serial lookup + semantic search (hosted MCP); 193 issuing agencies, per-agency detail below |
+| **Court judgments** (all Taiwan court levels) | **22,943,395** | semantic + lexical search + exact docket lookup; daily incremental sync from Judicial Yuan open data, including post-publication corrections and takedowns |
+| Appeal-chain relations | 3,311,394 | attached as `case_history` per judgment, with 主文 "廢棄/撤銷/駁回" flags and the disposition |
+| Administrative rules / interpretations (行政規則・函釋) | 110,194 | exact serial lookup + semantic search (hosted MCP); 193 issuing agencies, per-agency detail below |
 | Judicial Yuan Grand Justices interpretations (大法官解釋) | 813 | same as above |
 | Constitutional Court judgments (憲判字) | 60 | same as above |
 | Tax interpretations (財政部) | 9,093 | same as above |
-| Interpretation validity ledger | 85,448 | repealed / ceased / superseded status, checked before citing |
+| Interpretation validity ledger | 85,466 | repealed / ceased / superseded status, checked before citing |
 | Labour arbitration decisions (勞動部裁決委員會) | 469 | surfaced alongside labour queries, explicitly labelled as non-court decisions |
 | Constitutional-tier instruments (憲法位階) | 7 | 228 articles: the Constitution, its additional articles, the implementation procedure and the martial-law orders. Searchable on [dr-legal.com.tw](https://dr-legal.com.tw) |
 | Acts (法律) | 1,022 / 44,511 articles | Named 法/律/條例/通則 per Central Regulation Standard Act §2. Same as above |
-| Regulations (命令) | 7,255 / 128,763 articles | Named 規程/規則/細則/辦法/綱要/標準/準則 per §3. Same as above |
+| Regulations (命令) | 7,258 / 128,810 articles | Named 規程/規則/細則/辦法/綱要/標準/準則 per §3. Same as above |
 | Repealed instruments | 3,531 | 320 acts, 3,209 regulations, plus constitutional-tier norms such as the Temporary Provisions; flagged as repealed for historical research |
 
 Judgments sync daily (Judicial Yuan open data lags publication by a few days;
@@ -82,47 +82,47 @@ directly from the production database on the stated date, not estimates.
 
 | 法院層級 | 筆數 |
 |---|---:|
-| 地方法院 | 17,279,977 |
-| 地方法院簡易庭 | 3,357,602 |
-| 高等法院及分院 | 1,371,194 |
-| 最高法院 | 408,455 |
-| 高等行政法院 | 204,044 |
-| 最高行政法院 | 124,901 |
-| 地方行政訴訟庭 | 99,446 |
-| 高雄少年及家事法院 | 26,599 |
-| 智慧財產及商業法院 | 24,344 |
-| 其他專業法庭・委員會 | 33,813 |
-| **合計** | **22,930,375** |
+| 地方法院 | 17,290,203 |
+| 地方法院簡易庭 | 3,358,961 |
+| 高等法院及分院 | 1,371,920 |
+| 最高法院 | 408,577 |
+| 高等行政法院 | 204,126 |
+| 最高行政法院 | 124,944 |
+| 地方行政訴訟庭 | 99,807 |
+| 高雄少年及家事法院 | 26,692 |
+| 智慧財產及商業法院 | 24,350 |
+| 其他專業法庭・委員會 | 33,815 |
+| **合計** | **22,943,395** |
 
 | 案件類別 | 筆數 |
 |---|---:|
-| 民事 | 14,705,205 |
-| 刑事 | 7,599,371 |
-| 行政 | 599,760 |
-| 其他 | 26,039 |
+| 民事 | 14,714,052 |
+| 刑事 | 7,603,056 |
+| 行政 | 600,247 |
+| 其他 | 26,040 |
 
-### Administrative rules by issuing agency (193 agencies, as of 2026-12-16)
+### Administrative rules by issuing agency (193 agencies, as of 2026-12-19)
 
 Agency names are kept in their official Chinese form as recorded on each
 interpretation, including historical names of reorganized agencies.
 
 | Agency | Count |
 |---|---:|
-| 財政部 | 10,708 |
+| 財政部 | 10,709 |
 | 內政部國土管理署 | 8,769 |
 | 金管會 | 8,441 |
 | 法務部 | 7,535 |
-| 經濟部智慧財產局 | 7,227 |
+| 經濟部智慧財產局 | 7,228 |
 | 勞動部 | 7,209 |
 | 內政部 | 6,747 |
-| 經濟部 | 6,706 |
+| 經濟部 | 6,709 |
 | 行政院環境保護署 | 4,467 |
 | 行政院公共工程委員會 | 4,184 |
 | 銓敘部 | 4,017 |
 | 考試院 | 3,423 |
 | 農業部 | 3,096 |
 | 教育部 | 2,914 |
-| 文化部 | 1,521 |
+| 文化部 | 1,522 |
 | 前司法行政部 | 1,432 |
 | 法務部行政執行署 | 1,430 |
 | 內政部戶政司 | 1,391 |
@@ -168,13 +168,13 @@ interpretation, including historical names of reorganized agencies.
 | 法務部矯正署臺中女子監獄（臺中女子戒治所合署辦公） | 26 |
 | 敦品中學 | 26 |
 | 法務部矯正署臺南監獄 | 25 |
-| 法務部行政執行署嘉義分署 | 24 |
 | 法務部矯正署基隆看守所（基隆少觀所合署辦公） | 24 |
+| 法務部行政執行署嘉義分署 | 24 |
 | 法務部矯正署臺東監獄（臺東看守所、臺東少觀所合署辦公） | 24 |
 | 法務部矯正署臺南看守所 | 21 |
 | 法務部調查局 | 20 |
 | Other 128 agencies (each under 20), plus 律師倫理規範 issued by the Taiwan Bar Association (1) | 745 |
-| **合計** | **101,095** |
+| **合計** | **101,101** |
 
 
 ## Why it is different
@@ -182,7 +182,7 @@ interpretation, including historical names of reorganized agencies.
 This is not a generic keyword judgment search tool. It connects to the TLR
 retrieval service that Legal Detective has been building for a long time:
 
-- **22,930,375** Taiwan court decisions (as of 2026-12-16), structurally
+- **22,943,395** Taiwan court decisions (as of 2026-12-19), structurally
   processed and vectorized.
 - **Semantic fuzzy search**: natural-language queries find judgments that are
   "conceptually similar but worded differently"; lexical exact-match modes are
