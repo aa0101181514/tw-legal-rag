@@ -1,5 +1,16 @@
 # Changelog
 
+## Hosted service update (2026-12-23)
+
+Documentation-only change; no package release (CLI still v2.3.4). Available through existing MCP connections and the CLI; nothing to reinstall or reconnect.
+
+- **`disposition` can be combined with case facts.** When `query` describes facts or issues and matches no case title, `search_bundle` compares it with the judgment text and lists only judgments whose main text contains the requested outcome, most relevant first (for example `query` 虛擬貨幣 幣商 不確定故意 with `disposition=acquitted`). `search_hint` states when this was done, and `offset` continues the same list. In this case `match_stats.total` counts judgments sharing the wording, not judgments of the same kind; do not report it as a statistic.
+- **An outcome written as its own keyword is taken into account.** When `disposition` is not passed and `query` contains an outcome as a separate keyword alongside at least two others (for example 虛擬貨幣 幣商 無罪), `search_bundle` lists judgments whose main text matches that outcome first and may add further matching ones. `search_hint` gives the number that match. Terms that only contain an outcome word, such as 無罪推定, do not trigger this. To list only judgments with that outcome, pass `disposition`.
+- **Partial acquittals are labelled 部分無罪.** A first-instance criminal judgment that acquits on some charges and also imposes a sentence, exempts from punishment, or dismisses other charges without a verdict shows 判決結果 部分無罪, including when the sentences are set out in a schedule.
+- **One judgment issued under several case numbers takes one place in the results.** The entry's `listing` names the other case numbers (同一份裁判另有字號), and the next results move up. This applies to `search_bundle` and `search_judgments`; listings by `disposition`, `keyword` or `phrase` still show every case number, so their totals and paging are unchanged.
+
+An outcome may relate to another charge, defendant or claim in the same case. Read the main text and the reasoning before citing.
+
 ## Data coverage update (2026-12-19)
 
 Documentation-only change; no package release (CLI still v2.3.4).
