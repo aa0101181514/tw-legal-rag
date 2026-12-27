@@ -1,5 +1,13 @@
 # Changelog
 
+## Data coverage update (2026-12-27)
+
+Documentation-only change; no package release (CLI still v2.3.4).
+
+- **Court judgments: 22,943,395 to 22,968,899** (+25,504). Court-level and case-category breakdowns refreshed across all three READMEs.
+- **Administrative rules and interpretations: 110,194 to 110,229** from 193 issuing agencies; per-agency table refreshed.
+- **Labour arbitration decisions: 469 to 470.** Appeal-chain relations: 3,313,199. Interpretation validity ledger: 85,542. Acts, regulations and Constitutional Court judgments unchanged.
+
 ## Hosted service update (2026-12-23)
 
 Documentation-only change; no package release (CLI still v2.3.4). Available through existing MCP connections and the CLI; nothing to reinstall or reconnect.
