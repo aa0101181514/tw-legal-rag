@@ -1,5 +1,17 @@
 # Changelog
 
+## Hosted service update (2026-12-31)
+
+Documentation-only change; no package release (CLI still v2.3.4). Available through existing MCP connections and the CLI; nothing to reinstall or reconnect.
+
+- **`case_history` follows a case past a remand.** `after_remand` lists the retrial (更審) decision rendered after a remand (發回 or 發交) and the decisions reviewing it. `before_remand` lists, for a retrial decision, the earlier rounds that were set aside and the decisions that remanded them. Entries carry `relation`.
+- **A remand with no retrial decision on record is flagged.** `remand_note` states that the outcome is unknown. Do not present the remanding decision or the lower-court result as the outcome of the case.
+- **再審 decisions are listed under `related`, not `upper`.** A 再審 proceeding is heard at the same level and is not appellate review; a decision dismissing the petition leaves the original decision standing. `related` also names the final decision a 再審 petition targets.
+- **`history_check_url` links to the Judicial Yuan page of the judgment.** 歷審裁判 at the bottom of that page lists the instances recorded there; use it to confirm later history or finality.
+- **Links are confirmed; incidental rulings are left out.** A decision is linked only when it can be confirmed as concerning the same decision; when several decisions share a docket number and the one concerned cannot be identified, the entry lists `candidates` without a `doc_id`. Rulings on incidental petitions (訴訟救助, 選任訴訟代理人, 停止執行 and similar) are not listed.
+
+`upper` and `lower` keep their format. An empty list still means not collected in this database, never that the judgment is final.
+
 ## Data coverage update (2026-12-27)
 
 Documentation-only change; no package release (CLI still v2.3.4).

@@ -329,6 +329,17 @@ No client change is needed.
 - One judgment issued under several case numbers takes one place in the results. `listing` names the other case numbers (同一份裁判另有字號) and the next results move up. Both tools do this. Listings by `disposition`, `keyword` or `phrase` still show every case number, so their totals and paging are unchanged; exact docket lookup returns the case number you asked for.
 - An outcome may relate to another charge, defendant or claim in the same case. Read the main text and the reasoning before citing.
 
+## 2026-12-31: remands, retrial rounds and 再審 decisions in `case_history` (`search_judgments` / `search_bundle` / `get_judgment_fulltext`)
+
+- `case_history` has three lists besides `upper` and `lower`. `after_remand` lists the decisions rendered after a remand (發回 or 發交) that the database holds: the retrial (更審) decision and the decisions reviewing it. `before_remand` lists, for a retrial decision, the earlier rounds that were set aside and the decisions that remanded them. `related` lists 再審 decisions in the same matter and the final decision a 再審 petition targets.
+- Entries in these lists carry `relation`, for example 發回後更審, 發回前之前審裁判 or 同一事件之再審裁判（非上級審）. A 再審 proceeding is heard at the same level and is not appellate review: a decision dismissing the petition leaves the original decision standing. Do not report it as an upper-court result.
+- When a decision in the chain remands the case and the database holds no later retrial decision, `remand_note` says so. A remand is not a final outcome: say that the result is unknown, and do not present the remanding decision or the lower-court result as the outcome of the case.
+- `history_check_url` links to the judgment's page on the Judicial Yuan judgment system. 歷審裁判 at the bottom of that page lists the instances recorded there; use it to confirm later history or finality.
+- A decision is linked only when it can be confirmed as concerning the same decision. When several decisions share a docket number and the one concerned cannot be identified, the entry has no `doc_id`, carries a `note` and lists `candidates`; read the caption of each before relying on it. Rulings on incidental petitions (訴訟救助, 選任訴訟代理人, 停止執行 and similar) are not listed.
+- `upper` and `lower` keep their format. An empty list still means not collected in this database, never that the judgment is final.
+
+No client change is needed.
+
 ## 2026-09-01: `get_law_article` — exact current-statute lookup (hosted MCP)
 
 The hosted MCP adds a sixth tool, `get_law_article` (also available as REST

@@ -192,7 +192,10 @@ retrieval service that Legal Detective has been building for a long time:
   judgment does not exist"), never padded with similar cases.
 - **Appeal chain `case_history`**: each judgment carries its recorded
   upper/lower instances with 主文 "廢棄/撤銷/駁回" flags and the disposition (in whole or in part), so you can see **before
-  citing** whether a judgment has been overturned.
+  citing** whether a judgment has been overturned. Decisions after a remand,
+  earlier rounds before it and 再審 decisions in the same matter are listed
+  separately; when no retrial decision is held after a remand, the response
+  says the outcome is unknown.
 - **Paired interpretation tools**: exact serial lookup (with validity status)
   and semantic search over administrative interpretations; interpretations and
   judgments are strictly separated. See
